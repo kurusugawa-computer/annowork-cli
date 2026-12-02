@@ -115,7 +115,7 @@ class ReshapeDataFrame:
 
         df = pandas.concat([df_sum_actual, df_sum_assigned], axis=1)
 
-        df.rename(columns={"annofab_working_hours": "monitored_working_hours"}, inplace=True)
+        df = df.rename(columns={"annofab_working_hours": "monitored_working_hours"})
 
         df["activity_rate"] = df["actual_working_hours"] / df["assigned_working_hours"]
         df["activity_diff"] = df["assigned_working_hours"] - df["actual_working_hours"]
@@ -186,16 +186,16 @@ class ReshapeDataFrame:
         )
         df = df.join(df_user, how="left")
 
-        df.rename(columns={"annofab_working_hours": "monitored_working_hours"}, inplace=True)
+        df = df.rename(columns={"annofab_working_hours": "monitored_working_hours"})
         df["activity_rate"] = df["actual_working_hours"] / df["assigned_working_hours"]
         df["activity_diff"] = df["assigned_working_hours"] - df["actual_working_hours"]
         df["monitor_rate"] = df["monitored_working_hours"] / df["actual_working_hours"]
         df["monitor_diff"] = df["actual_working_hours"] - df["monitored_working_hours"]
 
-        df.reset_index(inplace=True)
+        df = df.reset_index()
         df = df.merge(df_user_company[["user_id", "company"]], how="left", on="user_id")
 
-        df.sort_values(by="user_id", key=lambda e: e.str.lower(), inplace=True)
+        df = df.sort_values(by="user_id", key=lambda e: e.str.lower())
         return self.format_df(
             df[
                 [
@@ -244,12 +244,12 @@ class ReshapeDataFrame:
             inplace=True,
         )
 
-        df.rename(columns={"annofab_working_hours": "monitored_working_hours"}, inplace=True)
+        df = df.rename(columns={"annofab_working_hours": "monitored_working_hours"})
         df["monitor_rate"] = df["monitored_working_hours"] / df["actual_working_hours"]
         df["monitor_diff"] = df["actual_working_hours"] - df["monitored_working_hours"]
 
-        df.reset_index(inplace=True)
-        df.sort_values(by="job_name", key=lambda e: e.str.lower(), inplace=True)
+        df = df.reset_index()
+        df = df.sort_values(by="job_name", key=lambda e: e.str.lower())
 
         columns = [
             "job_id",
@@ -274,7 +274,7 @@ class ReshapeDataFrame:
         """`--shape_type total_by_parent_job`に対応するDataFrameを生成する。"""
 
         df_sum_actual = df_actual.groupby(["parent_job_id", "parent_job_name"])[["actual_working_hours", "annofab_working_hours"]].sum()
-        df_sum_actual.reset_index(inplace=True)
+        df_sum_actual = df_sum_actual.reset_index()
         # df_sum_actual が0件のときは、列がないので追加する
         if "actual_working_hours" not in df_sum_actual.columns:
             df_sum_actual["actual_working_hours"] = 0
@@ -282,7 +282,7 @@ class ReshapeDataFrame:
             df_sum_actual["annofab_working_hours"] = 0
 
         df_sum_assigned = df_assigned.groupby(["parent_job_id", "parent_job_name"])[["assigned_working_hours"]].sum(numeric_only=True)
-        df_sum_assigned.reset_index(inplace=True)
+        df_sum_assigned = df_sum_assigned.reset_index()
         # df_sum_assigned が0件のときは、assigned_working_hours 列がないので、追加する。
         if "assigned_working_hours" not in df_sum_assigned.columns:
             df_sum_assigned["assigned_working_hours"] = 0
@@ -298,14 +298,14 @@ class ReshapeDataFrame:
             },
             inplace=True,
         )
-        df.rename(columns={"annofab_working_hours": "monitored_working_hours"}, inplace=True)
+        df = df.rename(columns={"annofab_working_hours": "monitored_working_hours"})
         df["activity_rate"] = df["actual_working_hours"] / df["assigned_working_hours"]
         df["activity_diff"] = df["assigned_working_hours"] - df["actual_working_hours"]
         df["monitor_rate"] = df["monitored_working_hours"] / df["actual_working_hours"]
         df["monitor_diff"] = df["actual_working_hours"] - df["monitored_working_hours"]
 
-        df.reset_index(inplace=True)
-        df.sort_values(by="parent_job_name", key=lambda e: e.str.lower(), inplace=True)
+        df = df.reset_index()
+        df = df.sort_values(by="parent_job_name", key=lambda e: e.str.lower())
 
         return self.format_df(
             df[
@@ -365,14 +365,14 @@ class ReshapeDataFrame:
             inplace=True,
         )
 
-        df.rename(columns={"annofab_working_hours": "monitored_working_hours"}, inplace=True)
+        df = df.rename(columns={"annofab_working_hours": "monitored_working_hours"})
         df["activity_rate"] = df["actual_working_hours"] / df["assigned_working_hours"]
         df["activity_diff"] = df["assigned_working_hours"] - df["actual_working_hours"]
         df["monitor_rate"] = df["monitored_working_hours"] / df["actual_working_hours"]
         df["monitor_diff"] = df["actual_working_hours"] - df["monitored_working_hours"]
 
-        df.reset_index(inplace=True)
-        df.sort_values(by=["user_id", "parent_job_name"], key=lambda e: e.str.lower(), inplace=True)
+        df = df.reset_index()
+        df = df.sort_values(by=["user_id", "parent_job_name"], key=lambda e: e.str.lower())
 
         return self.format_df(
             df[
@@ -421,12 +421,12 @@ class ReshapeDataFrame:
             inplace=True,
         )
 
-        df.rename(columns={"annofab_working_hours": "monitored_working_hours"}, inplace=True)
+        df = df.rename(columns={"annofab_working_hours": "monitored_working_hours"})
         df["monitor_rate"] = df["monitored_working_hours"] / df["actual_working_hours"]
         df["monitor_diff"] = df["actual_working_hours"] - df["monitored_working_hours"]
 
-        df.reset_index(inplace=True)
-        df.sort_values(by=["user_id", "job_name"], key=lambda e: e.str.lower(), inplace=True)
+        df = df.reset_index()
+        df = df.sort_values(by=["user_id", "job_name"], key=lambda e: e.str.lower())
 
         columns = [
             "user_id",
@@ -451,7 +451,7 @@ class ReshapeDataFrame:
         df_sum_actual = df_actual.groupby(["date", "user_id", "parent_job_id", "parent_job_name"])[
             ["actual_working_hours", "annofab_working_hours"]
         ].sum()
-        df_sum_actual.reset_index(inplace=True)
+        df_sum_actual = df_sum_actual.reset_index()
         # df_sum_actual が0件のときは、列がないので追加する
         if "actual_working_hours" not in df_sum_actual.columns:
             df_sum_actual["actual_working_hours"] = 0
@@ -469,12 +469,12 @@ class ReshapeDataFrame:
             inplace=True,
         )
 
-        df.rename(columns={"annofab_working_hours": "monitored_working_hours"}, inplace=True)
+        df = df.rename(columns={"annofab_working_hours": "monitored_working_hours"})
         df["monitor_rate"] = df["monitored_working_hours"] / df["actual_working_hours"]
         df["monitor_diff"] = df["actual_working_hours"] - df["monitored_working_hours"]
 
-        df.reset_index(inplace=True)
-        df.sort_values(by=["date", "user_id", "parent_job_name"], key=lambda e: e.str.lower(), inplace=True)
+        df = df.reset_index()
+        df = df.sort_values(by=["date", "user_id", "parent_job_name"], key=lambda e: e.str.lower())
 
         return self.format_df(
             df[
@@ -497,13 +497,11 @@ class ReshapeDataFrame:
         `--shape_type list_by_date_user_job`に対応するDataFrameを生成する。
 
         """
-        df = df_actual
-
-        df.rename(columns={"annofab_working_hours": "monitored_working_hours"}, inplace=True)
+        df = df_actual.rename(columns={"annofab_working_hours": "monitored_working_hours"})
         df["monitor_rate"] = df["monitored_working_hours"] / df["actual_working_hours"]
         df["monitor_diff"] = df["actual_working_hours"] - df["monitored_working_hours"]
-        df.reset_index(inplace=True)
-        df.sort_values(by=["date", "user_id", "job_name"], key=lambda e: e.str.lower(), inplace=True)
+        df = df.reset_index()
+        df = df.sort_values(by=["date", "user_id", "job_name"], key=lambda e: e.str.lower())
 
         columns = [
             "date",
@@ -586,7 +584,7 @@ class ReshapeDataFrame:
                 }
             )
 
-        df.rename(columns={"annofab_working_hours": "monitored_working_hours"}, inplace=True)
+        df = df.rename(columns={"annofab_working_hours": "monitored_working_hours"})
 
         if insert_sum_column:
             df_sum_by_date = df.groupby(["date"])[["actual_working_hours", "monitored_working_hours", "assigned_working_hours"]].sum()
@@ -603,7 +601,7 @@ class ReshapeDataFrame:
 
         df_not_exists_date = pandas.DataFrame([pandas.Series(name=date, dtype="float64") for date in not_exists_date_set])
         df2 = pandas.concat([df2, df_not_exists_date])
-        df2.sort_index(inplace=True)
+        df2 = df2.sort_index()
         # 作業時間がNaNの場合は0に置換する
         df2.replace(
             {col: {numpy.nan: 0} for col in df2.columns if col[1] in ["actual_working_hours", "monitored_working_hours", "assigned_working_hours"]},
@@ -665,7 +663,7 @@ class ReshapeDataFrame:
         ]
 
         # date列を作る
-        df2.reset_index(inplace=True)
+        df2 = df2.reset_index()
         return df2
 
 
@@ -816,7 +814,7 @@ class ReshapeWorkingHours:
         df_job["is_parent"] = df_job["job_tree"].apply(lambda e: get_parent_job_id_from_job_tree(e) is None)
 
         df = df_job[df_job["is_parent"]][["job_id", "job_name"]]
-        df.rename(columns={"job_name": "parent_job_name", "job_id": "parent_job_id"}, inplace=True)
+        df = df.rename(columns={"job_name": "parent_job_name", "job_id": "parent_job_id"})
         return df
 
     def get_df_output(

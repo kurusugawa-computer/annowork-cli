@@ -57,10 +57,10 @@ def get_weekly_actual_working_hours_df(
         .resample("W-SUN", on="dt_date", label="left", closed="left", include_groups=False)
         .agg({"actual_working_hours": "sum", "job_name": "first"})
     )
-    df_weekly.reset_index(inplace=True)
+    df_weekly = df_weekly.reset_index()
 
     # 1週間の始まり（日曜日）と終わり（土曜日）の日付列を設定
-    df_weekly.rename(columns={"dt_date": "dt_start_date"}, inplace=True)
+    df_weekly = df_weekly.rename(columns={"dt_date": "dt_start_date"})
     df_weekly["dt_end_date"] = df_weekly["dt_start_date"] + pandas.Timedelta(days=6)
     # pandas.Timestamp型をstr型に変換する
     df_weekly["start_date"] = df_weekly["dt_start_date"].dt.date.apply(lambda e: e.isoformat())
@@ -72,7 +72,7 @@ def get_weekly_actual_working_hours_df(
     df_workspace_member = pandas.DataFrame(workspace_members)
 
     df = df_weekly.merge(df_workspace_member, on="workspace_member_id", how="left")
-    df.sort_values(["user_id", "job_id", "start_date"], inplace=True)
+    df = df.sort_values(["user_id", "job_id", "start_date"])
 
     return df[columns]
 
