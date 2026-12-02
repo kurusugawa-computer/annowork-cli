@@ -74,8 +74,8 @@ def build_weekly_schedule_actual_df(daily_df: pandas.DataFrame) -> pandas.DataFr
             "actual_working_hours": "sum",
         }
     )
-    df_weekly.reset_index(inplace=True)
-    df_weekly.rename(columns={"dt_date": "dt_start_date"}, inplace=True)
+    df_weekly = df_weekly.reset_index()
+    df_weekly = df_weekly.rename(columns={"dt_date": "dt_start_date"})
     df_weekly["dt_end_date"] = df_weekly["dt_start_date"] + pandas.Timedelta(days=6)
     df_weekly["start_date"] = df_weekly["dt_start_date"].dt.date.apply(lambda e: e.isoformat())
     df_weekly["end_date"] = df_weekly["dt_end_date"].dt.date.apply(lambda e: e.isoformat())

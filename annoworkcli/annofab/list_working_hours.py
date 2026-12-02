@@ -435,7 +435,7 @@ class ListWorkingHoursWithAnnofab:
         # ユーザーはjobやparent_jobが欠損していないことを期待してCSVを出力するので、ダミーの値を設定する
         df = fill_missing_job_id(df)
 
-        df.sort_values(["date", "job_id", "user_id"], inplace=True)
+        df = df.sort_values(["date", "job_id", "user_id"])
         required_columns = self._get_required_columns()
         return df[required_columns]
 
