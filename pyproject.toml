@@ -24,7 +24,7 @@ classifiers = [
 dependencies = [
     "pyyaml",
     "annoworkapi>=3.2.1,<4",
-    "annofabapi>=1.9.0",
+    "annofabapi>=1.9.3",
     "more-itertools",
     "pandas>=2.2,<4",
     "isodate",
