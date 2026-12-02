@@ -53,8 +53,20 @@ def test_Bashでコマンドとオプションと選択肢を補完する(words,
 
 
 def test_モジュール実行でもannoworkcli用のスクリプトを生成する(tmp_path):
+    bash = shutil.which("bash")
+    if bash is None:
+        pytest.skip("Bashがインストールされていません。")
+
     result = subprocess.run([sys.executable, "-m", "annoworkcli", "completion", "bash"], cwd=tmp_path, text=True, capture_output=True, check=True)
-    assert "complete -F _shtab_annoworkcli annoworkcli" in result.stdout
+    registration = subprocess.run(
+        [bash, "--noprofile", "--norc"],
+        input=f"{result.stdout}\ncomplete -p annoworkcli\n",
+        text=True,
+        capture_output=True,
+        check=True,
+    )
+    assert "-F _shtab_annoworkcli " in registration.stdout
+    assert registration.stderr == ""
     assert "__main__" not in result.stdout
     assert result.stderr == ""
     assert not (tmp_path / ".log").exists()
