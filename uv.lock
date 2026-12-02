@@ -9,10 +9,10 @@ resolution-markers = [
     "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version < '3.13' and sys_platform == 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "python_full_version < '3.13' and sys_platform == 'emscripten'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.13' and sys_platform == 'win32'",
+    "python_full_version < '3.13' and sys_platform == 'emscripten'",
     "python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
@@ -39,7 +39,7 @@ wheels = [
 
 [[package]]
 name = "annofabapi"
-version = "1.8.1"
+version = "1.9.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "backoff" },
@@ -50,9 +50,9 @@ dependencies = [
     { name = "python-dateutil" },
     { name = "requests" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/64/15/005bdec90d0ae476d6c9228e7f4054a8880c87bdb1b2d7ab6ca0e7663b90/annofabapi-1.8.1.tar.gz", hash = "sha256:70f396cb07dfb4db771655c7df5bfde1ad1d0b74b7e572d11528decd1d26e837", size = 548044, upload-time = "2026-10-01T16:00:30.216Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/62/d7/f60845dede916996b7ea149f2f1fca396a8765102227b0f92b9671e2e2ad/annofabapi-1.9.2.tar.gz", hash = "sha256:5763337f43e15dcc6259b93c6b8b9e5b69c9ec20f9461b788873d3c3ca7f2706", size = 554752, upload-time = "2026-11-27T06:33:55.578Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/11/2d/0fbe164ea9c988c6fd4c7ce40de583367c2b622d39e70b6088fbf62ebab6/annofabapi-1.8.1-py3-none-any.whl", hash = "sha256:1796a61c6a66c9aa81dc63e7f1069b59ee624b884ae79afa054597f36734dd81", size = 809597, upload-time = "2026-10-01T16:00:28.392Z" },
+    { url = "https://files.pythonhosted.org/packages/d2/04/58b8f9fb4b3460b007058c15b492ebed0f0f8c7d82a48f52e585606d9941/annofabapi-1.9.2-py3-none-any.whl", hash = "sha256:03d51b45a31dbd2f22c22269db86b4f81e04476a28604afa01fcf48512f3dafb", size = 820774, upload-time = "2026-11-27T06:33:54.365Z" },
 ]
 
 [[package]]
@@ -161,7 +161,7 @@ test = [
 
 [package.metadata]
 requires-dist = [
-    { name = "annofabapi", specifier = ">=1,<2" },
+    { name = "annofabapi", specifier = ">=1.9.0" },
     { name = "annofabcli", specifier = ">=1.136.0" },
     { name = "annoworkapi", specifier = ">=3.2.1,<4" },
     { name = "isodate" },
