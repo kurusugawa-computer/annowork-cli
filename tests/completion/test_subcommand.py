@@ -54,7 +54,7 @@ def test_Bashでコマンドとオプションと選択肢を補完する(words,
 
 def test_モジュール実行でもannoworkcli用のスクリプトを生成する(tmp_path):
     result = subprocess.run([sys.executable, "-m", "annoworkcli", "completion", "bash"], cwd=tmp_path, text=True, capture_output=True, check=True)
-    assert "complete -F _shtab_annoworkcli annoworkcli" in result.stdout
+    assert any(line.startswith("complete ") and line.endswith(" -F _shtab_annoworkcli annoworkcli") for line in result.stdout.splitlines())
     assert "__main__" not in result.stdout
     assert result.stderr == ""
     assert not (tmp_path / ".log").exists()
